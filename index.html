@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0F172A">
+    <title>MÚSICAS DA MISSA</title>
+    <style>
+        /* REGRA GLOBAL: TUDO EM LETRA MAIÚSCULA PARA MÁXIMA VISIBILIDADE */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            text-transform: uppercase !important;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-app: #090D16;
+            --bg-header: #111827;
+            --bg-card: #162032;
+            --bg-card-filled: #13283B;
+            --bg-input: #0B111E;
+            --border-subtle: #26354D;
+            --border-active: #38BDF8;
+            --border-filled: #2DD4BF;
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --accent-gold: #FACC15;
+            --accent-sky: #38BDF8;
+            --accent-teal: #2DD4BF;
+            --accent-whatsapp: #22C55E;
+            --accent-danger: #EF4444;
+        }
+
+        html, body {
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* CONTAINER MOBILE-FIRST CENTRALIZADO NO DESKTOP E FLUIDO NO CELULAR */
+        .app-shell {
+            width: 100%;
+            max-width: 540px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding-bottom: 96px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* CABEÇALHO LIMPO E DE ALTO CONTRASTE */
+        .app-header {
+            background-color: var(--bg-header);
+            border-bottom: 2px solid var(--border-subtle);
+            padding: 16px 14px 14px;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .app-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            color: var(--text-main);
+            line-height: 1.15;
+        }
+
+        .contador-badge {
+            background-color: rgba(56, 189, 248, 0.14);
+            border: 1.5px solid var(--accent-sky);
+            color: var(--accent-sky);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 0.75rem;
+            font-weight: 900;
+            white-space: nowrap;
+            letter-spacing: 0.04em;
+        }
+
+        .contador-badge.completo {
+            background-color: rgba(45, 212, 191, 0.16);
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+        }
+
+        .header-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .celebracao-input {
+            flex: 1;
+            min-width: 0;
+            background-color: var(--bg-input);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            outline: none;
+        }
+
+        .celebracao-input:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .celebracao-input::placeholder {
+            color: rgba(148, 163, 184, 0.65);
+            font-weight: 700;
+        }
+
+        .btn-limpar-topo {
+            background-color: rgba(239, 68, 68, 0.14);
+            border: 1.5px solid rgba(239, 68, 68, 0.65);
+            color: #FCA5A5;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.75rem;
+            font-weight: 900;
+            cursor: pointer;
+            white-space: nowrap;
+            min-height: 40px;
+        }
+
+        .btn-limpar-topo:active {
+            background-color: var(--accent-danger);
+            color: var(--text-main);
+            transform: scale(0.97);
+        }
+
+        /* ÁREA PRINCIPAL DE MOMENTOS */
+        .momentos-lista {
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .momento-card {
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--border-subtle);
+            border-left: 5px solid var(--accent-sky);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .momento-card.preenchido {
+            background-color: var(--bg-card-filled);
+            border-color: rgba(45, 212, 191, 0.45);
+            border-left-color: var(--accent-teal);
+        }
+
+        .momento-topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .momento-nome {
+            font-size: 0.96rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .momento-card.preenchido .momento-nome {
+            color: var(--accent-gold);
+        }
+
+        .momento-status {
+            font-size: 0.68rem;
+            font-weight: 900;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background-color: rgba(148, 163, 184, 0.12);
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .momento-card.preenchido .momento-status {
+            background-color: rgba(45, 212, 191, 0.18);
+            color: var(--accent-teal);
+        }
+
+        .momento-topo-acoes {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+        }
+
+        .btn-pontinhos-canto {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            border: 1.5px solid rgba(148, 163, 184, 0.28);
+            background-color: rgba(11, 17, 30, 0.65);
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .btn-pontinhos-canto:hover,
+        .btn-pontinhos-canto:active,
+        .btn-pontinhos-canto.ativo {
+            border-color: var(--accent-sky);
+            color: var(--text-main);
+            background-color: rgba(56, 189, 248, 0.18);
+        }
+
+        .menu-canto-dropdown {
+            display: none;
+            position: absolute;
+            top: 38px;
+            right: 0;
+            width: 215px;
+            background-color: #090E1A;
+            border: 2px solid var(--accent-sky);
+            border-radius: 12px;
+            overflow: hidden;
+            z-index: 50;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.75);
+        }
+
+        .menu-canto-dropdown.aberto {
+            display: block;
+        }
+
+        .menu-canto-item {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(38, 53, 77, 0.9);
+            padding: 12px 13px;
+            text-align: left;
+            font-size: 0.76rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            color: var(--text-main);
+            cursor: pointer;
+            display: block;
+        }
+
+        .menu-canto-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-canto-item:active,
+        .menu-canto-item:hover {
+            background-color: rgba(56, 189, 248, 0.18);
+            color: var(--accent-gold);
+        }
+
+        .menu-canto-item.perigo {
+            color: #FCA5A5;
+        }
+
+        .menu-canto-item.perigo:active,
+        .menu-canto-item.perigo:hover {
+            background-color: rgba(239, 68, 68, 0.25);
+            color: #FECACA;
+        }
+
+        .barra-gerenciar-cantos {
+            padding: 0 14px 6px;
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-novo-canto {
+            min-height: 44px;
+            background-color: rgba(250, 204, 21, 0.14);
+            border: 1.5px solid var(--accent-gold);
+            color: var(--accent-gold);
+            border-radius: 11px;
+            padding: 8px 10px;
+            font-size: 0.76rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-novo-canto:active {
+            background-color: var(--accent-gold);
+            color: #090D16;
+        }
+
+        .btn-restaurar-padrao {
+            min-height: 44px;
+            background-color: rgba(56, 189, 248, 0.12);
+            border: 1.5px solid rgba(56, 189, 248, 0.55);
+            color: var(--accent-sky);
+            border-radius: 11px;
+            padding: 8px 10px;
+            font-size: 0.74rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-restaurar-padrao:active {
+            background-color: var(--accent-sky);
+            color: #061326;
+        }
+
+        .modal-campo-input {
+            width: 100%;
+            min-height: 46px;
+            background-color: var(--bg-input);
+            border: 1.5px solid var(--accent-sky);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.92rem;
+            font-weight: 900;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .modal-campo-input:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .btn-modal-salvar-ouro {
+            min-height: 46px;
+            background-color: var(--accent-gold);
+            border: none;
+            border-radius: 10px;
+            color: #090D16;
+            font-size: 0.82rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        /* CAMPOS DE MÚSICA E TOM */
+        .campos-grid {
+            display: grid;
+            grid-template-columns: 1fr 104px;
+            gap: 8px;
+        }
+
+        .campo-bloco {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .campo-label {
+            font-size: 0.68rem;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            padding-left: 2px;
+        }
+
+        .campo-input {
+            width: 100%;
+            min-height: 44px;
+            background-color: var(--bg-input);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px 11px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .campo-input:focus {
+            border-color: var(--border-active);
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+        }
+
+        .campo-input.input-tom {
+            text-align: center;
+            color: var(--accent-gold);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+        }
+
+        .campo-input.input-tom:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.22);
+        }
+
+        .campo-input::placeholder {
+            color: rgba(148, 163, 184, 0.45);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        /* RESUMO / PRÉVIA DA LISTA PARA CONFERÊNCIA OU EDIÇÃO */
+        .resumo-box {
+            margin: 4px 14px 8px;
+            background-color: var(--bg-header);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .resumo-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .resumo-titulo {
+            font-size: 0.82rem;
+            font-weight: 900;
+            color: var(--accent-sky);
+            letter-spacing: 0.05em;
+        }
+
+        .resumo-dica {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: var(--text-muted);
+        }
+
+        .resumo-textarea {
+            width: 100%;
+            min-height: 170px;
+            background-color: var(--bg-input);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            line-height: 1.45;
+            color: var(--text-main);
+            resize: vertical;
+            outline: none;
+        }
+
+        .resumo-textarea:focus {
+            border-color: var(--accent-sky);
+        }
+
+        /* BARRA INFERIOR FIXA DE AÇÕES RÁPIDAS */
+        .barra-inferior {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(17, 24, 39, 0.97);
+            border-top: 2px solid var(--border-subtle);
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+            z-index: 40;
+            backdrop-filter: blur(8px);
+        }
+
+        .barra-inferior-inner {
+            max-width: 540px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.35fr 0.85fr;
+            gap: 8px;
+        }
+
+        .btn-acao {
+            min-height: 48px;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 6px;
+            text-align: center;
+            transition: transform 0.1s ease, opacity 0.15s ease;
+        }
+
+        .btn-acao:active {
+            transform: scale(0.97);
+        }
+
+        .btn-copiar {
+            background-color: var(--accent-sky);
+            color: #061326;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--accent-whatsapp);
+            color: #052511;
+        }
+
+        .btn-limpar-barra {
+            background-color: rgba(239, 68, 68, 0.18);
+            border: 1.5px solid var(--accent-danger);
+            color: #FCA5A5;
+        }
+
+        /* MODAL DE CONFIRMAÇÃO PARA LIMPAR TUDO */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(5, 8, 15, 0.85);
+            z-index: 80;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.aberto {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 380px;
+            background-color: var(--bg-header);
+            border: 2px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65);
+        }
+
+        .modal-titulo {
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            text-align: center;
+        }
+
+        .modal-texto {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .modal-botoes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-modal-cancelar {
+            min-height: 46px;
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .btn-modal-confirmar {
+            min-height: 46px;
+            background-color: var(--accent-danger);
+            border: none;
+            border-radius: 10px;
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        /* AVISO FLUTUANTE (TOAST) */
+        .toast {
+            position: fixed;
+            top: 78px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background-color: var(--accent-gold);
+            color: #090D16;
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+            white-space: nowrap;
+        }
+
+        .toast.visivel {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- CABEÇALHO SUPERIOR -->
+        <header class="app-header">
+            <div class="header-top">
+                <h1 class="app-title">MÚSICAS DA MISSA</h1>
+                <span id="contador-momentos" class="contador-badge">0 / 14</span>
+            </div>
+
+            <div class="header-meta-row">
+                <input
+                    type="text"
+                    id="input-celebracao"
+                    class="celebracao-input"
+                    placeholder="DATA / CELEBRAÇÃO (OPCIONAL)"
+                    autocomplete="off"
+                >
+                <button type="button" id="btn-limpar-topo" class="btn-limpar-topo">
+                    LIMPAR TUDO
+                </button>
+            </div>
+        </header>
+
+        <!-- LISTA FIXA DOS 14 MOMENTOS DA MISSA -->
+        <main id="lista-momentos" class="momentos-lista" aria-label="MOMENTOS DA MISSA"></main>
+
+        <!-- AÇÕES PARA ADICIONAR NOVO TIPO DE CANTO OU RESTAURAR OS 14 PADRÃO -->
+        <div class="barra-gerenciar-cantos" aria-label="GERENCIAR TIPOS DE CANTO">
+            <button type="button" id="btn-novo-tipo-canto" class="btn-novo-canto">
+                + NOVO TIPO DE CANTO
+            </button>
+            <button type="button" id="btn-restaurar-padrao" class="btn-restaurar-padrao">
+                RESTAURAR PADRÃO
+            </button>
+        </div>
+
+        <!-- CAMPO DE CONFERÊNCIA / TEXTO PRONTO PARA COMPARTILHAR -->
+        <section class="resumo-box" aria-label="RESUMO DA MISSA">
+            <div class="resumo-header">
+                <span class="resumo-titulo">LISTA PARA COMPARTILHAR</span>
+                <span class="resumo-dica">EDITÁVEL • MAIÚSCULO</span>
+            </div>
+            <textarea
+                id="texto-resumo"
+                class="resumo-textarea"
+                aria-label="LISTA GERADA DAS MÚSICAS DA MISSA"
+            ></textarea>
+        </section>
+    </div>
+
+    <!-- BARRA INFERIOR FIXA DE AÇÕES RÁPIDAS -->
+    <nav class="barra-inferior" aria-label="AÇÕES RÁPIDAS">
+        <div class="barra-inferior-inner">
+            <button type="button" id="btn-copiar-barra" class="btn-acao btn-copiar">
+                COPIAR LISTA
+            </button>
+            <button type="button" id="btn-whatsapp-barra" class="btn-acao btn-whatsapp">
+                ENVIAR NO WHATSAPP
+            </button>
+            <button type="button" id="btn-limpar-barra" class="btn-acao btn-limpar-barra">
+                LIMPAR
+            </button>
+        </div>
+    </nav>
+
+    <!-- MODAL DE CONFIRMAÇÃO PARA LIMPAR TUDO -->
+    <div id="modal-confirmar-limpar" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-titulo-limpar">
+        <div class="modal-card">
+            <h2 id="modal-titulo-limpar" class="modal-titulo">LIMPAR TODAS AS MÚSICAS?</h2>
+            <p class="modal-texto">ESSA AÇÃO APAGARÁ TODAS AS MÚSICAS, TONS E A IDENTIFICAÇÃO DA CELEBRAÇÃO.</p>
+            <div class="modal-botoes">
+                <button type="button" id="btn-cancelar-limpar" class="btn-modal-cancelar">
+                    CANCELAR
+                </button>
+                <button type="button" id="btn-confirmar-limpar" class="btn-modal-confirmar">
+                    LIMPAR TUDO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA EDITAR OU ADICIONAR TIPO DE CANTO -->
+    <div id="modal-tipo-canto" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-titulo-tipo-canto">
+        <div class="modal-card">
+            <h2 id="modal-titulo-tipo-canto" class="modal-titulo">NOME DO CANTO</h2>
+            <input
+                type="text"
+                id="input-nome-tipo-canto"
+                class="modal-campo-input"
+                placeholder="EX: CANTO DE COMUNHÃO / MEDITAÇÃO"
+                autocomplete="off"
+            >
+            <div class="modal-botoes">
+                <button type="button" id="btn-cancelar-tipo-canto" class="btn-modal-cancelar">
+                    CANCELAR
+                </button>
+                <button type="button" id="btn-confirmar-tipo-canto" class="btn-modal-salvar-ouro">
+                    SALVAR
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMAÇÃO PARA REMOVER UM CANTO OU RESTAURAR PADRÃO -->
+    <div id="modal-acao-canto" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-titulo-acao-canto">
+        <div class="modal-card">
+            <h2 id="modal-titulo-acao-canto" class="modal-titulo">CONFIRMAR AÇÃO</h2>
+            <p id="modal-texto-acao-canto" class="modal-texto"></p>
+            <div class="modal-botoes">
+                <button type="button" id="btn-cancelar-acao-canto" class="btn-modal-cancelar">
+                    CANCELAR
+                </button>
+                <button type="button" id="btn-confirmar-acao-canto" class="btn-modal-confirmar">
+                    CONFIRMAR
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AVISO FLUTUANTE -->
+    <div id="toast-aviso" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // ORDEM EXATA SOLICITADA DOS 14 MOMENTOS DA MISSA
+            const MOMENTOS_FIXOS = [
+                'REFRÃO ORANTE',
+                'CANTO ENTRADA',
+                'GLÓRIA',
+                'PERDÃO',
+                'APRESENTAÇÃO DA PALAVRA',
+                'SALMO',
+                'ACLAMAÇÃO',
+                'OFERTÓRIO',
+                'SANTO',
+                'TODAS AS VEZES',
+                'AMÉM',
+                'CORDEIRO',
+                'COMUNHÃO',
+                'ENVIO'
+            ];
+
+            const STORAGE_KEY = 'APP_MUSICAS_MISSA_MAIUSCULO_V1';
+
+            // ESTADO EM MEMÓRIA
+            let estadoApp = {
+                celebracao: '',
+                itens: []
+            };
+
+            let resumoEditadoManualmente = false;
+            let toastTimer = null;
+            let proximoIdCanto = 100;
+            let acaoTipoCantoAtual = null;
+            let acaoConfirmacaoAtual = null;
+
+            // REFERÊNCIAS DO DOM
+            const elListaMomentos = document.getElementById('lista-momentos');
+            const elInputCelebracao = document.getElementById('input-celebracao');
+            const elContador = document.getElementById('contador-momentos');
+            const elTextoResumo = document.getElementById('texto-resumo');
+            const elModalLimpar = document.getElementById('modal-confirmar-limpar');
+            const elModalTipoCanto = document.getElementById('modal-tipo-canto');
+            const elInputNomeTipoCanto = document.getElementById('input-nome-tipo-canto');
+            const elTituloTipoCanto = document.getElementById('modal-titulo-tipo-canto');
+            const elModalAcaoCanto = document.getElementById('modal-acao-canto');
+            const elTituloAcaoCanto = document.getElementById('modal-titulo-acao-canto');
+            const elTextoAcaoCanto = document.getElementById('modal-texto-acao-canto');
+            const elConfirmarAcaoCanto = document.getElementById('btn-confirmar-acao-canto');
+            const elToast = document.getElementById('toast-aviso');
+
+            function paraMaiusculo(valor) {
+                return String(valor || '').toUpperCase();
+            }
+
+            function gerarNovoId() {
+                proximoIdCanto += 1;
+                return 'C_' + Date.now() + '_' + proximoIdCanto;
+            }
+
+            function criarItensPadrao() {
+                return MOMENTOS_FIXOS.map(function (momento, indice) {
+                    return {
+                        id: 'M_' + indice,
+                        momento: paraMaiusculo(momento),
+                        musica: '',
+                        tom: ''
+                    };
+                });
+            }
+
+            function criarEstadoVazio() {
+                return {
+                    celebracao: '',
+                    itens: criarItensPadrao()
+                };
+            }
+
+            function carregarEstado() {
+                const padrao = criarEstadoVazio();
+                try {
+                    const bruto = localStorage.getItem(STORAGE_KEY);
+                    if (!bruto) {
+                        estadoApp = padrao;
+                        return;
+                    }
+                    const parsed = JSON.parse(bruto);
+                    estadoApp.celebracao = paraMaiusculo(parsed && parsed.celebracao ? parsed.celebracao : '');
+
+                    const salvos = Array.isArray(parsed && parsed.itens) ? parsed.itens : null;
+                    if (salvos && salvos.length > 0) {
+                        estadoApp.itens = salvos.map(function (encontrado, indice) {
+                            const nomeFallback = MOMENTOS_FIXOS[indice] || ('CANTO ' + (indice + 1));
+                            return {
+                                id: encontrado && encontrado.id ? String(encontrado.id) : ('M_' + indice + '_' + Date.now()),
+                                momento: paraMaiusculo((encontrado && encontrado.momento) || nomeFallback),
+                                musica: paraMaiusculo((encontrado && encontrado.musica) || ''),
+                                tom: paraMaiusculo((encontrado && encontrado.tom) || '')
+                            };
+                        });
+                    } else {
+                        estadoApp.itens = criarItensPadrao();
+                    }
+                } catch (err) {
+                    estadoApp = padrao;
+                }
+            }
+
+            function salvarEstado() {
+                try {
+                    estadoApp.celebracao = paraMaiusculo(estadoApp.celebracao);
+                    estadoApp.itens.forEach(function (item) {
+                        item.momento = paraMaiusculo(item.momento);
+                        item.musica = paraMaiusculo(item.musica);
+                        item.tom = paraMaiusculo(item.tom);
+                    });
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(estadoApp));
+                } catch (err) {
+                    mostrarToast('NÃO FOI POSSÍVEL SALVAR NO ARMAZENAMENTO');
+                }
+            }
+
+            function mostrarToast(mensagem) {
+                if (!elToast) return;
+                elToast.textContent = paraMaiusculo(mensagem);
+                elToast.classList.add('visivel');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    elToast.classList.remove('visivel');
+                }, 2000);
+            }
+
+            function atualizarContador() {
+                const total = estadoApp.itens.length;
+                const preenchidos = estadoApp.itens.filter(function (item) {
+                    return item.musica.trim().length > 0 || item.tom.trim().length > 0;
+                }).length;
+
+                elContador.textContent = preenchidos + ' / ' + total;
+                if (total > 0 && preenchidos === total) {
+                    elContador.classList.add('completo');
+                } else {
+                    elContador.classList.remove('completo');
+                }
+            }
+
+            function montarTextoCompartilhamento() {
+                const linhas = ['MÚSICAS DA MISSA'];
+
+                const celeb = estadoApp.celebracao.trim();
+                if (celeb) {
+                    linhas.push('CELEBRAÇÃO: ' + celeb);
+                }
+
+                linhas.push('');
+
+                estadoApp.itens.forEach(function (item) {
+                    const musica = item.musica.trim();
+                    const tom = item.tom.trim();
+
+                    if (musica && tom) {
+                        linhas.push(item.momento + ': ' + musica + ' (TOM: ' + tom + ')');
+                    } else if (musica) {
+                        linhas.push(item.momento + ': ' + musica);
+                    } else if (tom) {
+                        linhas.push(item.momento + ': [SEM MÚSICA] (TOM: ' + tom + ')');
+                    } else {
+                        linhas.push(item.momento + ': -');
+                    }
+                });
+
+                return paraMaiusculo(linhas.join('\n'));
+            }
+
+            function atualizarResumo(forcar) {
+                if (!elTextoResumo) return;
+                if (forcar || !resumoEditadoManualmente) {
+                    elTextoResumo.value = montarTextoCompartilhamento();
+                }
+            }
+
+            function atualizarEstiloCard(indice) {
+                const card = elListaMomentos.querySelector('[data-index="' + indice + '"]');
+                if (!card) return;
+                const item = estadoApp.itens[indice];
+                const temConteudo = item.musica.trim().length > 0 || item.tom.trim().length > 0;
+                const statusEl = card.querySelector('.momento-status');
+
+                if (temConteudo) {
+                    card.classList.add('preenchido');
+                    if (statusEl) statusEl.textContent = 'PREENCHIDO';
+                } else {
+                    card.classList.remove('preenchido');
+                    if (statusEl) statusEl.textContent = 'PENDENTE';
+                }
+            }
+
+            function fecharTodosMenusCantos() {
+                const menus = elListaMomentos.querySelectorAll('.menu-canto-dropdown.aberto');
+                menus.forEach(function (menu) {
+                    menu.classList.remove('aberto');
+                });
+                const botoes = elListaMomentos.querySelectorAll('.btn-pontinhos-canto.ativo');
+                botoes.forEach(function (btn) {
+                    btn.classList.remove('ativo');
+                });
+            }
+
+            function abrirModalTipoCanto(modo, indiceAlvo) {
+                fecharTodosMenusCantos();
+                acaoTipoCantoAtual = { modo: modo, indice: indiceAlvo };
+
+                if (modo === 'EDITAR') {
+                    const itemAtual = estadoApp.itens[indiceAlvo];
+                    elTituloTipoCanto.textContent = 'EDITAR NOME DO CANTO';
+                    elInputNomeTipoCanto.value = itemAtual ? paraMaiusculo(itemAtual.momento) : '';
+                } else if (modo === 'ACIMA') {
+                    elTituloTipoCanto.textContent = 'ADICIONAR CANTO ACIMA';
+                    elInputNomeTipoCanto.value = '';
+                } else if (modo === 'ABAIXO') {
+                    elTituloTipoCanto.textContent = 'ADICIONAR CANTO ABAIXO';
+                    elInputNomeTipoCanto.value = '';
+                } else {
+                    elTituloTipoCanto.textContent = 'NOVO TIPO DE CANTO';
+                    elInputNomeTipoCanto.value = '';
+                }
+
+                elModalTipoCanto.classList.add('aberto');
+                setTimeout(function () {
+                    elInputNomeTipoCanto.focus();
+                    if (modo === 'EDITAR') {
+                        elInputNomeTipoCanto.select();
+                    }
+                }, 40);
+            }
+
+            function fecharModalTipoCanto() {
+                elModalTipoCanto.classList.remove('aberto');
+                acaoTipoCantoAtual = null;
+            }
+
+            function salvarTipoCanto() {
+                if (!acaoTipoCantoAtual) return;
+                const nomeLimpo = paraMaiusculo(elInputNomeTipoCanto.value).trim();
+                if (!nomeLimpo) {
+                    mostrarToast('DIGITE O NOME DO CANTO');
+                    elInputNomeTipoCanto.focus();
+                    return;
+                }
+
+                const modo = acaoTipoCantoAtual.modo;
+                const indice = acaoTipoCantoAtual.indice;
+
+                if (modo === 'EDITAR' && typeof indice === 'number' && estadoApp.itens[indice]) {
+                    estadoApp.itens[indice].momento = nomeLimpo;
+                    mostrarToast('NOME DO CANTO ATUALIZADO');
+                } else if (modo === 'ACIMA' && typeof indice === 'number') {
+                    estadoApp.itens.splice(indice, 0, {
+                        id: gerarNovoId(),
+                        momento: nomeLimpo,
+                        musica: '',
+                        tom: ''
+                    });
+                    mostrarToast('CANTO ADICIONADO ACIMA');
+                } else if (modo === 'ABAIXO' && typeof indice === 'number') {
+                    estadoApp.itens.splice(indice + 1, 0, {
+                        id: gerarNovoId(),
+                        momento: nomeLimpo,
+                        musica: '',
+                        tom: ''
+                    });
+                    mostrarToast('CANTO ADICIONADO ABAIXO');
+                } else {
+                    estadoApp.itens.push({
+                        id: gerarNovoId(),
+                        momento: nomeLimpo,
+                        musica: '',
+                        tom: ''
+                    });
+                    mostrarToast('NOVO CANTO ADICIONADO');
+                }
+
+                resumoEditadoManualmente = false;
+                fecharModalTipoCanto();
+                salvarEstado();
+                renderizarMomentos();
+                atualizarContador();
+                atualizarResumo(true);
+            }
+
+            function abrirConfirmacaoAcaoCanto(titulo, texto, rotuloBotao, estiloPerigo, callbackConfirmar) {
+                fecharTodosMenusCantos();
+                elTituloAcaoCanto.textContent = paraMaiusculo(titulo);
+                elTextoAcaoCanto.textContent = paraMaiusculo(texto);
+                elConfirmarAcaoCanto.textContent = paraMaiusculo(rotuloBotao || 'CONFIRMAR');
+                if (estiloPerigo === false) {
+                    elConfirmarAcaoCanto.style.backgroundColor = 'var(--accent-sky)';
+                    elConfirmarAcaoCanto.style.color = '#061326';
+                } else {
+                    elConfirmarAcaoCanto.style.backgroundColor = 'var(--accent-danger)';
+                    elConfirmarAcaoCanto.style.color = 'var(--text-main)';
+                }
+                acaoConfirmacaoAtual = callbackConfirmar;
+                elModalAcaoCanto.classList.add('aberto');
+            }
+
+            function fecharModalAcaoCanto() {
+                elModalAcaoCanto.classList.remove('aberto');
+                acaoConfirmacaoAtual = null;
+            }
+
+            function solicitarRemoverCanto(indice) {
+                const item = estadoApp.itens[indice];
+                if (!item) return;
+                abrirConfirmacaoAcaoCanto(
+                    'REMOVER CANTO?',
+                    'DESEJA REMOVER O BLOCO "' + item.momento + '"?',
+                    'REMOVER',
+                    true,
+                    function () {
+                        estadoApp.itens.splice(indice, 1);
+                        resumoEditadoManualmente = false;
+                        salvarEstado();
+                        renderizarMomentos();
+                        atualizarContador();
+                        atualizarResumo(true);
+                        mostrarToast('CANTO REMOVIDO');
+                    }
+                );
+            }
+
+            function solicitarRestaurarPadrao() {
+                abrirConfirmacaoAcaoCanto(
+                    'RESTAURAR 14 CANTOS PADRÃO?',
+                    'VOLTARÁ À LISTA INICIAL DE 14 MOMENTOS DA MISSA E APAGARÁ MÚSICAS E TONS ATUAIS.',
+                    'RESTAURAR',
+                    true,
+                    function () {
+                        estadoApp.itens = criarItensPadrao();
+                        resumoEditadoManualmente = false;
+                        salvarEstado();
+                        renderizarMomentos();
+                        atualizarContador();
+                        atualizarResumo(true);
+                        mostrarToast('14 CANTOS PADRÃO RESTAURADOS');
+                    }
+                );
+            }
+
+            function renderizarMomentos() {
+                elListaMomentos.innerHTML = '';
+
+                if (estadoApp.itens.length === 0) {
+                    const avisoVazio = document.createElement('div');
+                    avisoVazio.className = 'momento-card';
+                    avisoVazio.innerHTML = '<p class="momento-nome">NENHUM CANTO NA LISTA. TOQUE EM "+ NOVO TIPO DE CANTO" OU "RESTAURAR PADRÃO".</p>';
+                    elListaMomentos.appendChild(avisoVazio);
+                    return;
+                }
+
+                estadoApp.itens.forEach(function (item, indice) {
+                    const temConteudo = item.musica.trim().length > 0 || item.tom.trim().length > 0;
+
+                    const card = document.createElement('article');
+                    card.className = 'momento-card' + (temConteudo ? ' preenchido' : '');
+                    card.setAttribute('data-index', String(indice));
+
+                    const topo = document.createElement('div');
+                    topo.className = 'momento-topo';
+
+                    const nomeEl = document.createElement('h2');
+                    nomeEl.className = 'momento-nome';
+                    nomeEl.textContent = paraMaiusculo(item.momento);
+
+                    const topoAcoes = document.createElement('div');
+                    topoAcoes.className = 'momento-topo-acoes';
+
+                    const statusEl = document.createElement('span');
+                    statusEl.className = 'momento-status';
+                    statusEl.textContent = temConteudo ? 'PREENCHIDO' : 'PENDENTE';
+
+                    const btnPontinhos = document.createElement('button');
+                    btnPontinhos.type = 'button';
+                    btnPontinhos.className = 'btn-pontinhos-canto';
+                    btnPontinhos.setAttribute('aria-label', 'OPÇÕES DO CANTO ' + item.momento);
+                    btnPontinhos.setAttribute('aria-expanded', 'false');
+                    btnPontinhos.innerHTML =
+                        '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+                            '<circle cx="12" cy="7.5" r="2.2"></circle>' +
+                            '<circle cx="12" cy="16.5" r="2.2"></circle>' +
+                        '</svg>';
+
+                    const dropdown = document.createElement('div');
+                    dropdown.className = 'menu-canto-dropdown';
+                    dropdown.setAttribute('role', 'menu');
+
+                    const opcoesMenu = [
+                        {
+                            texto: 'EDITAR NOME DO CANTO',
+                            classe: 'menu-canto-item',
+                            acao: function () { abrirModalTipoCanto('EDITAR', indice); }
+                        },
+                        {
+                            texto: 'ADICIONAR CANTO ACIMA',
+                            classe: 'menu-canto-item',
+                            acao: function () { abrirModalTipoCanto('ACIMA', indice); }
+                        },
+                        {
+                            texto: 'ADICIONAR CANTO ABAIXO',
+                            classe: 'menu-canto-item',
+                            acao: function () { abrirModalTipoCanto('ABAIXO', indice); }
+                        },
+                        {
+                            texto: 'REMOVER CANTO',
+                            classe: 'menu-canto-item perigo',
+                            acao: function () { solicitarRemoverCanto(indice); }
+                        }
+                    ];
+
+                    opcoesMenu.forEach(function (opt) {
+                        const btnOpt = document.createElement('button');
+                        btnOpt.type = 'button';
+                        btnOpt.className = opt.classe;
+                        btnOpt.setAttribute('role', 'menuitem');
+                        btnOpt.textContent = opt.texto;
+                        btnOpt.addEventListener('click', function (ev) {
+                            ev.stopPropagation();
+                            opt.acao();
+                        });
+                        dropdown.appendChild(btnOpt);
+                    });
+
+                    btnPontinhos.addEventListener('click', function (ev) {
+                        ev.stopPropagation();
+                        const jaAberto = dropdown.classList.contains('aberto');
+                        fecharTodosMenusCantos();
+                        if (!jaAberto) {
+                            dropdown.classList.add('aberto');
+                            btnPontinhos.classList.add('ativo');
+                            btnPontinhos.setAttribute('aria-expanded', 'true');
+                        } else {
+                            btnPontinhos.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+
+                    topoAcoes.appendChild(statusEl);
+                    topoAcoes.appendChild(btnPontinhos);
+                    topoAcoes.appendChild(dropdown);
+
+                    topo.appendChild(nomeEl);
+                    topo.appendChild(topoAcoes);
+
+                    const grid = document.createElement('div');
+                    grid.className = 'campos-grid';
+
+                    // CAMPO MÚSICA
+                    const blocoMusica = document.createElement('div');
+                    blocoMusica.className = 'campo-bloco';
+
+                    const labelMusica = document.createElement('label');
+                    labelMusica.className = 'campo-label';
+                    labelMusica.setAttribute('for', 'musica-' + indice);
+                    labelMusica.textContent = 'MÚSICA';
+
+                    const inputMusica = document.createElement('input');
+                    inputMusica.type = 'text';
+                    inputMusica.id = 'musica-' + indice;
+                    inputMusica.className = 'campo-input';
+                    inputMusica.placeholder = 'DIGITE A MÚSICA';
+                    inputMusica.autocomplete = 'off';
+                    inputMusica.value = paraMaiusculo(item.musica);
+
+                    inputMusica.addEventListener('input', function () {
+                        const maiusc = paraMaiusculo(this.value);
+                        if (this.value !== maiusc) {
+                            const pos = this.selectionStart;
+                            this.value = maiusc;
+                            if (typeof pos === 'number') {
+                                this.setSelectionRange(pos, pos);
+                            }
+                        }
+                        estadoApp.itens[indice].musica = maiusc;
+                        resumoEditadoManualmente = false;
+                        atualizarEstiloCard(indice);
+                        atualizarContador();
+                        atualizarResumo(false);
+                        salvarEstado();
+                    });
+
+                    blocoMusica.appendChild(labelMusica);
+                    blocoMusica.appendChild(inputMusica);
+
+                    // CAMPO TOM
+                    const blocoTom = document.createElement('div');
+                    blocoTom.className = 'campo-bloco';
+
+                    const labelTom = document.createElement('label');
+                    labelTom.className = 'campo-label';
+                    labelTom.setAttribute('for', 'tom-' + indice);
+                    labelTom.textContent = 'TOM';
+
+                    const inputTom = document.createElement('input');
+                    inputTom.type = 'text';
+                    inputTom.id = 'tom-' + indice;
+                    inputTom.className = 'campo-input input-tom';
+                    inputTom.placeholder = 'EX: G / AM';
+                    inputTom.autocomplete = 'off';
+                    inputTom.value = paraMaiusculo(item.tom);
+
+                    inputTom.addEventListener('input', function () {
+                        const maiusc = paraMaiusculo(this.value);
+                        if (this.value !== maiusc) {
+                            const pos = this.selectionStart;
+                            this.value = maiusc;
+                            if (typeof pos === 'number') {
+                                this.setSelectionRange(pos, pos);
+                            }
+                        }
+                        estadoApp.itens[indice].tom = maiusc;
+                        resumoEditadoManualmente = false;
+                        atualizarEstiloCard(indice);
+                        atualizarContador();
+                        atualizarResumo(false);
+                        salvarEstado();
+                    });
+
+                    blocoTom.appendChild(labelTom);
+                    blocoTom.appendChild(inputTom);
+
+                    grid.appendChild(blocoMusica);
+                    grid.appendChild(blocoTom);
+
+                    card.appendChild(topo);
+                    card.appendChild(grid);
+                    elListaMomentos.appendChild(card);
+                });
+            }
+
+            function copiarLista() {
+                const textoFinal = paraMaiusculo(elTextoResumo.value.trim() || montarTextoCompartilhamento());
+                elTextoResumo.value = textoFinal;
+                elTextoResumo.focus();
+                elTextoResumo.select();
+
+                try {
+                    const copiou = document.execCommand('copy');
+                    if (copiou) {
+                        mostrarToast('LISTA COPIADA!');
+                        return;
+                    }
+                } catch (err) {
+                    // FALLBACK ABAIXO
+                }
+
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    navigator.clipboard.writeText(textoFinal).then(
+                        function () {
+                            mostrarToast('LISTA COPIADA!');
+                        },
+                        function () {
+                            mostrarToast('SELECIONE E COPIE A LISTA');
+                        }
+                    );
+                } else {
+                    mostrarToast('SELECIONE E COPIE A LISTA');
+                }
+            }
+
+            function enviarWhatsApp() {
+                const textoFinal = paraMaiusculo(elTextoResumo.value.trim() || montarTextoCompartilhamento());
+                elTextoResumo.value = textoFinal;
+                const url = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(textoFinal);
+                window.open(url, '_blank', 'noopener,noreferrer');
+            }
+
+            function abrirModalLimpar() {
+                elModalLimpar.classList.add('aberto');
+            }
+
+            function fecharModalLimpar() {
+                elModalLimpar.classList.remove('aberto');
+            }
+
+            function executarLimpezaTotal() {
+                estadoApp = criarEstadoVazio();
+                resumoEditadoManualmente = false;
+                elInputCelebracao.value = '';
+                salvarEstado();
+                renderizarMomentos();
+                atualizarContador();
+                atualizarResumo(true);
+                fecharModalLimpar();
+                mostrarToast('TUDO LIMPO!');
+            }
+
+            function vincularEventos() {
+                elInputCelebracao.value = estadoApp.celebracao;
+
+                elInputCelebracao.addEventListener('input', function () {
+                    const maiusc = paraMaiusculo(this.value);
+                    if (this.value !== maiusc) {
+                        const pos = this.selectionStart;
+                        this.value = maiusc;
+                        if (typeof pos === 'number') {
+                            this.setSelectionRange(pos, pos);
+                        }
+                    }
+                    estadoApp.celebracao = maiusc;
+                    resumoEditadoManualmente = false;
+                    atualizarResumo(false);
+                    salvarEstado();
+                });
+
+                elTextoResumo.addEventListener('input', function () {
+                    const maiusc = paraMaiusculo(this.value);
+                    if (this.value !== maiusc) {
+                        const pos = this.selectionStart;
+                        this.value = maiusc;
+                        if (typeof pos === 'number') {
+                            this.setSelectionRange(pos, pos);
+                        }
+                    }
+                    resumoEditadoManualmente = true;
+                });
+
+                document.getElementById('btn-copiar-barra').addEventListener('click', copiarLista);
+                document.getElementById('btn-whatsapp-barra').addEventListener('click', enviarWhatsApp);
+
+                document.getElementById('btn-novo-tipo-canto').addEventListener('click', function () {
+                    abrirModalTipoCanto('NOVO', null);
+                });
+                document.getElementById('btn-restaurar-padrao').addEventListener('click', solicitarRestaurarPadrao);
+
+                elInputNomeTipoCanto.addEventListener('input', function () {
+                    const maiusc = paraMaiusculo(this.value);
+                    if (this.value !== maiusc) {
+                        const pos = this.selectionStart;
+                        this.value = maiusc;
+                        if (typeof pos === 'number') {
+                            this.setSelectionRange(pos, pos);
+                        }
+                    }
+                });
+
+                elInputNomeTipoCanto.addEventListener('keydown', function (event) {
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                        salvarTipoCanto();
+                    }
+                });
+
+                document.getElementById('btn-cancelar-tipo-canto').addEventListener('click', fecharModalTipoCanto);
+                document.getElementById('btn-confirmar-tipo-canto').addEventListener('click', salvarTipoCanto);
+                elModalTipoCanto.addEventListener('click', function (event) {
+                    if (event.target === elModalTipoCanto) {
+                        fecharModalTipoCanto();
+                    }
+                });
+
+                document.getElementById('btn-cancelar-acao-canto').addEventListener('click', fecharModalAcaoCanto);
+                elConfirmarAcaoCanto.addEventListener('click', function () {
+                    const fn = acaoConfirmacaoAtual;
+                    fecharModalAcaoCanto();
+                    if (typeof fn === 'function') {
+                        fn();
+                    }
+                });
+                elModalAcaoCanto.addEventListener('click', function (event) {
+                    if (event.target === elModalAcaoCanto) {
+                        fecharModalAcaoCanto();
+                    }
+                });
+
+                document.addEventListener('click', function () {
+                    fecharTodosMenusCantos();
+                });
+
+                document.getElementById('btn-limpar-topo').addEventListener('click', abrirModalLimpar);
+                document.getElementById('btn-limpar-barra').addEventListener('click', abrirModalLimpar);
+                document.getElementById('btn-cancelar-limpar').addEventListener('click', fecharModalLimpar);
+                document.getElementById('btn-confirmar-limpar').addEventListener('click', executarLimpezaTotal);
+
+                elModalLimpar.addEventListener('click', function (event) {
+                    if (event.target === elModalLimpar) {
+                        fecharModalLimpar();
+                    }
+                });
+            }
+
+            // INICIALIZAÇÃO
+            carregarEstado();
+            renderizarMomentos();
+            atualizarContador();
+            atualizarResumo(true);
+            vincularEventos();
+        })();
+    </script>
+</body>
+</html>
